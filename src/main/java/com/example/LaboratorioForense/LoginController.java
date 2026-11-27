@@ -26,7 +26,7 @@ public class LoginController {
         urlTxt.setOnAction(e -> usuarioTxt.requestFocus());
         usuarioTxt.setOnAction(event -> passwordTxt.requestFocus());
         passwordTxt.setOnAction(event -> ingresar());
-        urlTxt.setText("jdbc:mysql://localhost:3306/empresads3");
+        urlTxt.setText("jdbc:postgresql://localhost:5432/laboratorioforense");
     }
 
     @FXML
