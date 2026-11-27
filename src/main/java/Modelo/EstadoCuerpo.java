@@ -1,11 +1,11 @@
 package Modelo;
 
-public class Estadocuerpo {
+public class EstadoCuerpo {
     private final int idEstado;
     private String nombreEstado;
     private String descripcionEstado;
 
-    public Estadocuerpo(int idEstado, String nombreEstado, String descripcionEstado) {
+    public EstadoCuerpo(int idEstado, String nombreEstado, String descripcionEstado) {
         this.idEstado = idEstado;
         this.nombreEstado = nombreEstado;
         this.descripcionEstado = descripcionEstado;
