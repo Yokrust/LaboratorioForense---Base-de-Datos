@@ -116,11 +116,7 @@ public class EquipoDAO {
             throw new IllegalArgumentException("El estado del equipo no puede pasar de 50 caracteres");
         }
         if(cantidadDisponible < 0 || cantidadDisponible > 999){
-            throw new IllegalArgumentException("La cantidad disponible tiene que srr mayor a 0 y menor a 999");
+            throw new IllegalArgumentException("La cantidad disponible tiene que ser mayor a 0 y menor a 999");
         }
-    }
-
-    private String vacioANull(String texto) {
-        return (texto == null || texto.trim().isEmpty()) ? null : texto.trim();
     }
 }
