@@ -18,7 +18,7 @@ public class Equipo {
     public  int getIdEquipo() {return idEquipo; }
     public String getDetalles() { return detalles; }
     public String getEstado() { return estado; }
-    public int getcantidadDisponible() { return cantidadDisponible; }
+    public int getCantidadDisponible() { return cantidadDisponible; }
 
     public void setDetalles (String detalles) { this.detalles = detalles; }
     public void setEstado (String estado) { this.estado = estado; }
