@@ -1,6 +1,7 @@
 package Modelo;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 public class Personal {
     private final int idPersonal;
@@ -8,15 +9,16 @@ public class Personal {
     private String nombre;
     private String apellido;
     private String genero;
-    private LocalDate fechaNacimiento;
-    private LocalDate fechaAlta;
-    private LocalDate fechaBaja;
+    private LocalDateTime fechaNacimiento;
+    private LocalDateTime fechaAlta;
+    private LocalDateTime fechaBaja;
     private String cualificacion;
     private String detallesAdicionales;
+    private String nombreTrabajo;
 
-    public Personal(int idPersonal, int idTrabajo, String nombre, String apellido, String genero
-    ,LocalDate fechaNacimiento, LocalDate fechaAlta, LocalDate fechaBaja
-                    ,String cualificacion, String detallesAdiciones) {
+    public Personal(int idPersonal, int idTrabajo, String nombre, String apellido,
+                    String genero,LocalDateTime fechaNacimiento, LocalDateTime fechaAlta,
+                    LocalDateTime fechaBaja,String cualificacion, String detallesAdicionales) {
 
         this.idPersonal = idPersonal;
         this.idTrabajo = idTrabajo;
@@ -35,21 +37,23 @@ public class Personal {
     public String getNombre() { return nombre; }
     public String getApellido() { return apellido; }
     public String getGenero() { return genero; }
-    public LocalDate getFechaNacimiento() { return fechaNacimiento; }
-    public LocalDate getFechaAlta() { return fechaAlta; }
-    public LocalDate getFechaBaja() { return fechaBaja; }
+    public LocalDateTime getFechaNacimiento() { return fechaNacimiento; }
+    public LocalDateTime getFechaAlta() { return fechaAlta; }
+    public LocalDateTime getFechaBaja() { return fechaBaja; }
     public String getCualificacion() { return cualificacion; }
     public String getDetallesAdicionales() { return detallesAdicionales; }
+    public String getNombreTrabajo(){return nombreTrabajo;}
 
     public void setIdPersonal(int idTrabajo) { this.idTrabajo = idTrabajo; }
     public void setNombre(String nombre) { this.nombre = nombre; }
     public void setApellido(String apellido) { this.apellido = apellido; }
     public void setGenero(String genero) { this.genero = genero; }
-    public void setFechaNacimiento(LocalDate fechaNacimiento) { this.fechaNacimiento = fechaNacimiento; }
-    public void setFechaAlta(LocalDate fechaAlta) { this.fechaAlta = fechaAlta; }
-    public void setFechaBaja(LocalDate fechaBaja) { this.fechaBaja = fechaBaja; }
+    public void setFechaNacimiento(LocalDateTime fechaNacimiento) { this.fechaNacimiento = fechaNacimiento; }
+    public void setFechaAlta(LocalDateTime fechaAlta) { this.fechaAlta = fechaAlta; }
+    public void setFechaBaja(LocalDateTime fechaBaja) { this.fechaBaja = fechaBaja; }
     public void setCualificacion(String cualificacion) { this.cualificacion = cualificacion; }
     public void setDetallesAdicionales(String detallesAdicionales) { this.detallesAdicionales = detallesAdicionales; }
+    public void setNombreTrabajo(String nombreTrabajo) { this.nombreTrabajo = nombreTrabajo;}
 
     @Override
     public String toString() { return  nombre + " " + apellido; }
