@@ -1,6 +1,7 @@
 package Controlador;
 
 import DAO.Conexion;
+import Modelo.Procedimiento;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
@@ -22,6 +23,8 @@ public class PrincipalController {
     private EquipoController equipoController;
     @FXML
     private PersonalController personalController;
+    @FXML
+    private ProcedimientosController procedimientosController;
 
     public void setConexion(Conexion conexion) {
         lblUsuario.setText("Usuario: " + conexion.getUser());
@@ -34,6 +37,8 @@ public class PrincipalController {
             equipoController.setConexion(conexion);
         if(personalController != null)
             personalController.setConexion(conexion);
+        if(procedimientosController != null)
+            procedimientosController.setConexion(conexion);
     }
 
     @FXML

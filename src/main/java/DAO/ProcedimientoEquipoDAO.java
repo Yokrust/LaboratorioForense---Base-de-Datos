@@ -31,17 +31,38 @@ public class ProcedimientoEquipoDAO {
         return lista;
     }
 
-    // C - Create(INSERT)
-    public int insertar(ProcedimientoEquipo PE) throws SQLException {
-        validar(PE);
-        String sql = "INSERT INTO procedimiento_equipo (" +
-                "id_procedimiento, " +
-                "id_equipo" +
-                "cantidad_equipo) " +
-                "VALUES (?, ?, ?) RETURNING id_procedimiento";
+    public List<ProcedimientoEquipo> listarPorProcedimiento(int idProcedimiento) throws SQLException {
+        String sql = "SELECT id_procedimiento, id_equipo, cantidad_equipo " +
+                "FROM procedimiento_equipo WHERE id_procedimiento = ? ORDER BY id_equipo";
+        List<ProcedimientoEquipo> lista = new ArrayList<>();
 
         try (Connection conn = conexion.abrir();
              PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setInt(1, idProcedimiento);
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    lista.add(mapear(rs));
+                }
+            }
+        }
+        return lista;
+    }
+
+    // C - Create(INSERT) con conexión propia
+    public int insertar(ProcedimientoEquipo PE) throws SQLException {
+        try (Connection conn = conexion.abrir()) {
+            return insertar(conn, PE);
+        }
+    }
+
+    // C - Create(INSERT) dentro de una transacción
+    public int insertar(Connection conn, ProcedimientoEquipo PE) throws SQLException {
+        validar(PE);
+        String sql = "INSERT INTO procedimiento_equipo (" +
+                "id_procedimiento, id_equipo, cantidad_equipo) " +
+                "VALUES (?, ?, ?) RETURNING id_procedimiento";
+
+        try (PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setInt(1, PE.getIdProcedimiento());
             ps.setInt(2, PE.getIdEquipo());
             ps.setInt(3, PE.getCantidadEquipo());
@@ -69,16 +90,11 @@ public class ProcedimientoEquipoDAO {
         }
     }
 
-    // D - Delete(DELETE)
-    // Si hay Personal con ese puesto, la BD lo rechaza (ON DELETE RESTRICT, SQLState 23001).
-    public int eliminar(int idProcedimeinto, int idEquipo) throws SQLException {
-        String sql = "DELETE FROM procedimiento_equipo " +
-                "WHERE id_procedimiento = ? AND id_equipo = ?";
-
-        try (Connection conn = conexion.abrir();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
-            ps.setInt(1, idProcedimeinto);
-            ps.setInt(2, idEquipo);
+    // D - Delete de todo el equipo de un procedimiento dentro de una transacción
+    public int eliminarPorProcedimiento(Connection conn, int idProcedimiento) throws SQLException {
+        String sql = "DELETE FROM procedimiento_equipo WHERE id_procedimiento = ?";
+        try (PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setInt(1, idProcedimiento);
             return ps.executeUpdate();
         }
     }
@@ -97,7 +113,7 @@ public class ProcedimientoEquipoDAO {
         if (PE.getIdEquipo() <= 0) {
             throw new IllegalArgumentException("Debe elegir un equipo");
         }
-        if(PE.getCantidadEquipo() < 0 || PE.getCantidadEquipo() > 999){
+        if(PE.getCantidadEquipo() <= 0 || PE.getCantidadEquipo() > 999){
             throw new IllegalArgumentException("La cantidad de equipo tiene que ser mayor a 0 y menor a 999");
         }
     }
