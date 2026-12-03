@@ -1,5 +1,6 @@
 package Controlador;
 
+import DAO.Conexion;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
@@ -14,8 +15,18 @@ public class PrincipalController {
     private Label lblUsuario;
 
     @FXML
-    private void initialize(){
-        lblUsuario.setText("probos");
+    private CuerposController cuerposController;
+    @FXML
+    private CatalogosController catalogosController;
+
+    public void setConexion(Conexion conexion) {
+        lblUsuario.setText("Usuario: " + conexion.getUser());
+
+        if (cuerposController != null) {
+            cuerposController.setConexion(conexion);
+        }
+        if(catalogosController != null)
+            catalogosController.setConexion(conexion);
     }
 
     @FXML
