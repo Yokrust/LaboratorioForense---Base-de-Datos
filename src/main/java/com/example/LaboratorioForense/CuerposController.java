@@ -7,6 +7,9 @@ import Modelo.Cuerpo;
 import Modelo.EstadoCuerpo;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
+import javafx.collections.transformation.FilteredList;
+import javafx.collections.transformation.SortedList;
 import javafx.fxml.FXML;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.ComboBox;
@@ -19,6 +22,7 @@ import javafx.scene.control.TextField;
 
 import java.math.BigDecimal;
 import java.sql.SQLException;
+import java.text.Normalizer;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
@@ -68,6 +72,9 @@ public class CuerposController {
 
     private CuerpoDAO cuerpoDAO;
     private EstadoCuerpoDAO estadoDAO;
+    private final ObservableList<Cuerpo> todos = FXCollections.observableArrayList();
+    private final FilteredList<Cuerpo> filtrados = new FilteredList<>(todos, c -> true);
+    private static final EstadoCuerpo TODOS = new EstadoCuerpo(0, "Todos los estados", null);
 
     @FXML
     private void initialize() {
@@ -86,7 +93,14 @@ public class CuerposController {
                 mostrar(actual);
             }
         });
+        SortedList<Cuerpo> ordenados = new SortedList<>(filtrados);
+        ordenados.comparatorProperty().bind(tablaCuerpos.comparatorProperty());
+        tablaCuerpos.setItems(ordenados);
+
+        txtBuscar.textProperty().addListener((obs, anterior, actual) -> aplicarFiltro());
+        cbFiltroEstado.valueProperty().addListener((obs, anterior, actual) -> aplicarFiltro());
     }
+
 
     public void setConexion(Conexion conexion) {
         cuerpoDAO = new CuerpoDAO(conexion);
@@ -99,7 +113,9 @@ public class CuerposController {
         try {
             List<EstadoCuerpo> estados = estadoDAO.listar();
             cbEstado.setItems(FXCollections.observableArrayList(estados));
-            cbFiltroEstado.setItems(FXCollections.observableArrayList(estados));
+            cbFiltroEstado.getItems().setAll(TODOS);
+            cbFiltroEstado.getItems().addAll(estados);
+            cbFiltroEstado.setValue(TODOS);
         } catch (SQLException e) {
             lblEstado.setText("No se pudieron cargar los estados: " + e.getMessage());
         }
@@ -107,9 +123,8 @@ public class CuerposController {
 
     private void cargarTabla() {
         try {
-            List<Cuerpo> cuerpos = cuerpoDAO.listar();
-            tablaCuerpos.setItems(FXCollections.observableArrayList(cuerpos));
-            lblEstado.setText(cuerpos.size() + " cuerpos. Selecciona una fila para editarla.");
+            todos.setAll(cuerpoDAO.listar());
+            aplicarFiltro();
         } catch (SQLException e) {
             lblEstado.setText("No se pudo cargar la tabla: " + e.getMessage());
         }
@@ -167,6 +182,7 @@ public class CuerposController {
 
     @FXML
     private void buscar() {
+        aplicarFiltro();
     }
 
     @FXML
@@ -278,13 +294,22 @@ public class CuerposController {
     }
 
     private void seleccionarPorId(int id) {
+        if (!seleccionar(id)) {
+            txtBuscar.clear();
+            cbFiltroEstado.setValue(TODOS);
+            seleccionar(id);
+        }
+    }
+
+    private boolean seleccionar(int id) {
         for (Cuerpo c : tablaCuerpos.getItems()) {
             if (c.getIdCuerpo() == id) {
                 tablaCuerpos.getSelectionModel().select(c);
                 tablaCuerpos.scrollTo(c);
-                return;
+                return true;
             }
         }
+        return false;
     }
 
     //Mensajes
@@ -304,7 +329,7 @@ public class CuerposController {
         alerta.showAndWait();
     }
 
-    // Traduce los códigos de PostgreSQL a un mensaje claro
+    // Traduce los códigos de PostgreSQL a un mensaje mas claro
     private String mensajeError(SQLException e) {
         String codigo = e.getSQLState() == null ? "" : e.getSQLState();
         return switch (codigo) {
@@ -314,5 +339,41 @@ public class CuerposController {
             case "08001", "08006" -> "Se perdió la conexión con la base de datos.";
             default -> "Error de la base de datos: " + e.getMessage();
         };
+    }
+
+    //metodos auxiliares para buscar
+    private void aplicarFiltro() {
+        String texto = normalizar(txtBuscar.getText());
+        EstadoCuerpo estado = cbFiltroEstado.getValue();
+        int idEstado = estado == null ? 0 : estado.getIdEstado();
+
+        Cuerpo antes = tablaCuerpos.getSelectionModel().getSelectedItem();
+        filtrados.setPredicate(c -> (idEstado == 0 || c.getIdEstado() == idEstado) && coincide(c, texto));
+        if (antes != null && !filtrados.contains(antes)) {
+            limpiar(); // la fila que se estaba editando quedo oculta
+        }
+
+        if (filtrados.size() == todos.size()) {
+            lblEstado.setText(todos.size() + " cuerpos. Selecciona una fila para editarla.");
+        } else {
+            lblEstado.setText("Mostrando " + filtrados.size() + " de " + todos.size() + " cuerpos.");
+        }
+    }
+
+    private boolean coincide(Cuerpo c, String texto) {
+        if (texto.isEmpty()) {
+            return true;
+        }
+        return String.valueOf(c.getIdCuerpo()).equals(texto)
+                || normalizar(c.getCausaMuerte()).contains(texto)
+                || normalizar(c.getOrigenCuerpo()).contains(texto);
+    }
+
+    private String normalizar(String texto) {
+        if (texto == null) {
+            return "";
+        }
+        String sinAcentos = Normalizer.normalize(texto.trim(), Normalizer.Form.NFD).replaceAll("\\p{M}", "");
+        return sinAcentos.toLowerCase();
     }
 }
