@@ -22,6 +22,12 @@ import java.sql.SQLException;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
+import javafx.scene.control.Alert;
+import javafx.scene.control.ButtonType;
+import java.time.LocalDate;
+import java.time.LocalTime;
+import java.time.format.DateTimeParseException;
+import java.util.Optional;
 
 public class CuerposController {
     @FXML private TextField txtBuscar;
@@ -58,6 +64,7 @@ public class CuerposController {
 
     private static final DateTimeFormatter FECHA_HORA = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
     private static final DateTimeFormatter HORA = DateTimeFormatter.ofPattern("HH:mm");
+    private static final DateTimeFormatter HORA_ESCRITA = DateTimeFormatter.ofPattern("H:mm");
 
     private CuerpoDAO cuerpoDAO;
     private EstadoCuerpoDAO estadoDAO;
@@ -164,13 +171,148 @@ public class CuerposController {
 
     @FXML
     private void guardar() {
+        Cuerpo seleccionado = tablaCuerpos.getSelectionModel().getSelectedItem();
+        try {
+            Cuerpo cuerpo = leerFormulario(seleccionado == null ? 0 : seleccionado.getIdCuerpo());
+            int id;
+            if (seleccionado == null) {
+                id = cuerpoDAO.insertar(cuerpo);
+            } else {
+                cuerpoDAO.actualizar(cuerpo);
+                id = cuerpo.getIdCuerpo();
+            }
+            cargarTabla();
+            seleccionarPorId(id);
+            lblEstado.setText("Cuerpo #" + id + " guardado.");
+        } catch (IllegalArgumentException e) {
+            mostrarAlerta(Alert.AlertType.WARNING, "Revisa el formulario", e.getMessage());
+        } catch (SQLException e) {
+            mostrarAlerta(Alert.AlertType.ERROR, "No se pudo guardar", mensajeError(e));
+        }
     }
 
     @FXML
     private void eliminar() {
+        Cuerpo seleccionado = tablaCuerpos.getSelectionModel().getSelectedItem();
+        if (seleccionado == null) {
+            mostrarAlerta(Alert.AlertType.INFORMATION, "Eliminar", "Primero selecciona un cuerpo en la tabla.");
+            return;
+        }
+        int id = seleccionado.getIdCuerpo();
+        if (!confirmar("¿Eliminar el cuerpo #" + id + "?",
+                "Esta acción no se puede deshacer. También se borrarán sus procedimientos registrados.")) {
+            return;
+        }
+        try {
+            int filas = cuerpoDAO.eliminar(id);
+            cargarTabla();
+            limpiar();
+            lblEstado.setText(filas == 1 ? "Cuerpo #" + id + " eliminado." : "El cuerpo #" + id + " ya no existía.");
+        } catch (SQLException e) {
+            mostrarAlerta(Alert.AlertType.ERROR, "No se pudo eliminar", mensajeError(e));
+        }
     }
 
     @FXML
     private void entregar() {
+    }
+
+    //Metodos auxiliares
+
+    private Cuerpo leerFormulario(int id) {
+        EstadoCuerpo estado = cbEstado.getValue();
+        if (estado == null) {
+            throw new IllegalArgumentException("Elige el estado del cuerpo.");
+        }
+        LocalDateTime llegada = leerFechaHora(dpLlegada, txtHoraLlegada, "llegada");
+        if (llegada == null) {
+            throw new IllegalArgumentException("La fecha de llegada es obligatoria.");
+        }
+        return new Cuerpo(
+                id,
+                estado.getIdEstado(),
+                chkAutopsia.isSelected(),
+                llegada,
+                leerFechaHora(dpDimision, txtHoraDimision, "dimisión"),
+                leerFechaHora(dpDefuncion, txtHoraDefuncion, "defunción"),
+                cbGenero.getValue(),
+                leerDecimal(txtPeso, "El peso"),
+                leerDecimal(txtAltura, "La altura"),
+                txtDescripcion.getText(),
+                txtCausa.getText(),
+                txtOrigen.getText(),
+                txtDiagnostico.getText(),
+                txtDetalles.getText());
+    }
+
+    private LocalDateTime leerFechaHora(DatePicker fecha, TextField hora, String campo) {
+        LocalDate dia = fecha.getValue();
+        String textoHora = hora.getText().trim();
+        if (dia == null) {
+            if (!textoHora.isEmpty()) {
+                throw new IllegalArgumentException("Escribiste la hora de " + campo + " pero falta la fecha.");
+            }
+            return null;
+        }
+        if (textoHora.isEmpty()) {
+            return dia.atStartOfDay();
+        }
+        try {
+            return dia.atTime(LocalTime.parse(textoHora, HORA_ESCRITA));
+        } catch (DateTimeParseException e) {
+            throw new IllegalArgumentException("La hora de " + campo + " debe tener el formato hh:mm, por ejemplo 14:05.");
+        }
+    }
+
+    // Convierte el texto a BigDecimal. Vacío = null
+    private BigDecimal leerDecimal(TextField campo, String nombre) {
+        String texto = campo.getText().trim().replace(',', '.');
+        if (texto.isEmpty()) {
+            return null;
+        }
+        try {
+            return new BigDecimal(texto);
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException(nombre + " debe ser un número, por ejemplo 72.5.");
+        }
+    }
+
+    private void seleccionarPorId(int id) {
+        for (Cuerpo c : tablaCuerpos.getItems()) {
+            if (c.getIdCuerpo() == id) {
+                tablaCuerpos.getSelectionModel().select(c);
+                tablaCuerpos.scrollTo(c);
+                return;
+            }
+        }
+    }
+
+    //Mensajes
+
+    private boolean confirmar(String encabezado, String mensaje) {
+        Alert alerta = new Alert(Alert.AlertType.CONFIRMATION, mensaje, ButtonType.OK, ButtonType.CANCEL);
+        alerta.setTitle("Confirmar");
+        alerta.setHeaderText(encabezado);
+        Optional<ButtonType> respuesta = alerta.showAndWait();
+        return respuesta.isPresent() && respuesta.get() == ButtonType.OK;
+    }
+
+    private void mostrarAlerta(Alert.AlertType tipo, String encabezado, String mensaje) {
+        Alert alerta = new Alert(tipo, mensaje);
+        alerta.setTitle("Cuerpos");
+        alerta.setHeaderText(encabezado);
+        alerta.showAndWait();
+    }
+
+    // Traduce los códigos de PostgreSQL a un mensaje claro
+    private String mensajeError(SQLException e) {
+        String codigo = e.getSQLState() == null ? "" : e.getSQLState();
+        return switch (codigo) {
+            case "23503" -> "El estado elegido ya no existe. Vuelve a abrir la pestaña e inténtalo de nuevo.";
+            case "23514" -> "Algún valor no cumple las reglas de la tabla: el peso y la altura deben ser mayores que 0.";
+            case "22003" -> "Un número es demasiado grande para la columna.";
+            case "08001", "08006" -> "Se perdió la conexión con la base de datos.";
+            default -> "Error de la base de datos: " + e.getMessage();
+        };
     }
 }
