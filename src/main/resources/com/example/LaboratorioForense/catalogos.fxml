@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane prefHeight="640.0" prefWidth="1080.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.LaboratorioForense.CatalogosController">
+   <padding>
+      <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+   </padding>
+   <center>
+      <HBox spacing="12.0" BorderPane.alignment="CENTER">
+         <children>
+            <VBox spacing="8.0" HBox.hgrow="ALWAYS">
+               <children>
+                  <Label text="Estados del cuerpo">
+                     <font>
+                        <Font name="System Bold" size="16.0" />
+                     </font>
+                  </Label>
+                  <TableView fx:id="tablaEstados" VBox.vgrow="ALWAYS">
+                     <columns>
+                        <TableColumn fx:id="colEstadoId" prefWidth="40.0" text="ID" />
+                        <TableColumn fx:id="colEstadoNombre" prefWidth="120.0" text="Nombre" />
+                        <TableColumn fx:id="colEstadoDescripcion" prefWidth="250.0" text="Descripción" />
+                     </columns>
+                     <columnResizePolicy>
+                        <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+                     </columnResizePolicy>
+                  </TableView>
+                  <GridPane hgap="8.0" vgap="6.0">
+                     <columnConstraints>
+                        <ColumnConstraints hgrow="NEVER" minWidth="90.0" prefWidth="90.0" />
+                        <ColumnConstraints hgrow="ALWAYS" />
+                     </columnConstraints>
+                     <children>
+                        <Label text="Nombre *" />
+                        <TextField fx:id="txtEstadoNombre" GridPane.columnIndex="1" />
+                        <Label text="Descripción" GridPane.rowIndex="1" GridPane.valignment="TOP" />
+                        <TextArea fx:id="txtEstadoDescripcion" prefHeight="44.0" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                     </children>
+                  </GridPane>
+                  <Label text="Hasta 50 caracteres; el nombre no se puede repetir." textFill="#5c5c5c">
+                     <font>
+                        <Font size="11.0" />
+                     </font>
+                  </Label>
+                  <HBox spacing="8.0">
+                     <children>
+                        <Button fx:id="btnEstadoNuevo" mnemonicParsing="false" onAction="#nuevoEstado" text="Nuevo" />
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Button fx:id="btnEstadoEliminar" mnemonicParsing="false" onAction="#eliminarEstado" text="Eliminar" />
+                        <Button fx:id="btnEstadoGuardar" mnemonicParsing="false" onAction="#guardarEstado" text="Guardar" />
+                     </children>
+                  </HBox>
+               </children>
+            </VBox>
+            <Separator orientation="VERTICAL" />
+            <VBox spacing="8.0" HBox.hgrow="ALWAYS">
+               <children>
+                  <Label text="Puestos de trabajo">
+                     <font>
+                        <Font name="System Bold" size="16.0" />
+                     </font>
+                  </Label>
+                  <TableView fx:id="tablaPuestos" VBox.vgrow="ALWAYS">
+                     <columns>
+                        <TableColumn fx:id="colPuestoId" prefWidth="40.0" text="ID" />
+                        <TableColumn fx:id="colPuestoNombre" prefWidth="140.0" text="Nombre" />
+                        <TableColumn fx:id="colPuestoDescripcion" prefWidth="230.0" text="Descripción" />
+                     </columns>
+                     <columnResizePolicy>
+                        <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+                     </columnResizePolicy>
+                  </TableView>
+                  <GridPane hgap="8.0" vgap="6.0">
+                     <columnConstraints>
+                        <ColumnConstraints hgrow="NEVER" minWidth="90.0" prefWidth="90.0" />
+                        <ColumnConstraints hgrow="ALWAYS" />
+                     </columnConstraints>
+                     <children>
+                        <Label text="Nombre *" />
+                        <TextField fx:id="txtPuestoNombre" GridPane.columnIndex="1" />
+                        <Label text="Descripción" GridPane.rowIndex="1" GridPane.valignment="TOP" />
+                        <TextArea fx:id="txtPuestoDescripcion" prefHeight="44.0" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                     </children>
+                  </GridPane>
+                  <Label text="Hasta 100 caracteres; el nombre no se puede repetir." textFill="#5c5c5c">
+                     <font>
+                        <Font size="11.0" />
+                     </font>
+                  </Label>
+                  <HBox spacing="8.0">
+                     <children>
+                        <Button fx:id="btnPuestoNuevo" mnemonicParsing="false" onAction="#nuevoPuesto" text="Nuevo" />
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Button fx:id="btnPuestoEliminar" mnemonicParsing="false" onAction="#eliminarPuesto" text="Eliminar" />
+                        <Button fx:id="btnPuestoGuardar" mnemonicParsing="false" onAction="#guardarPuesto" text="Guardar" />
+                     </children>
+                  </HBox>
+               </children>
+            </VBox>
+         </children>
+      </HBox>
+   </center>
+   <bottom>
+      <Label fx:id="lblEstado" text="Un estado o puesto que ya está en uso no se puede eliminar." BorderPane.alignment="CENTER_LEFT">
+         <BorderPane.margin>
+            <Insets top="8.0" />
+         </BorderPane.margin>
+      </Label>
+   </bottom>
+</BorderPane>

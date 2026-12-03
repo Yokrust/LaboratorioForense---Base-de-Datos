@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane prefHeight="720.0" prefWidth="1100.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.LaboratorioForense.PrincipalController">
+   <top>
+      <HBox alignment="CENTER_LEFT" spacing="10.0" BorderPane.alignment="CENTER">
+         <children>
+            <Label text="Laboratorio Forense">
+               <font>
+                  <Font name="System Bold" size="16.0" />
+               </font>
+            </Label>
+            <Region HBox.hgrow="ALWAYS" />
+            <Label fx:id="lblUsuario" text="Usuario: postgres  ·  localhost:5432/laboratorioforense" textFill="#5c5c5c">
+               <font>
+                  <Font size="11.0" />
+               </font>
+            </Label>
+            <Button fx:id="btnCerrarSesion" mnemonicParsing="false" onAction="#cerrarSesion" text="Cerrar sesión" />
+         </children>
+         <padding>
+            <Insets bottom="8.0" left="12.0" right="12.0" top="8.0" />
+         </padding>
+      </HBox>
+   </top>
+   <center>
+      <TabPane fx:id="tabPane" tabClosingPolicy="UNAVAILABLE" BorderPane.alignment="CENTER">
+         <tabs>
+            <Tab fx:id="tabCuerpos" text="Cuerpos">
+               <content>
+                  <fx:include fx:id="cuerpos" source="cuerpos.fxml" />
+               </content>
+            </Tab>
+            <Tab fx:id="tabProcedimientosRealizados" text="Procedimientos realizados">
+               <content>
+                  <fx:include fx:id="procedimientosRealizados" source="procedimientos-realizados.fxml" />
+               </content>
+            </Tab>
+            <Tab fx:id="tabProcedimientos" text="Procedimientos">
+               <content>
+                  <fx:include fx:id="procedimientos" source="procedimientos.fxml" />
+               </content>
+            </Tab>
+            <Tab fx:id="tabPersonal" text="Personal">
+               <content>
+                  <fx:include fx:id="personal" source="personal.fxml" />
+               </content>
+            </Tab>
+            <Tab fx:id="tabEquipo" text="Equipo">
+               <content>
+                  <fx:include fx:id="equipo" source="equipo.fxml" />
+               </content>
+            </Tab>
+            <Tab fx:id="tabCatalogos" text="Catálogos">
+               <content>
+                  <fx:include fx:id="catalogos" source="catalogos.fxml" />
+               </content>
+            </Tab>
+            <Tab fx:id="tabInformes" text="Informes">
+               <content>
+                  <fx:include fx:id="informes" source="informes.fxml" />
+               </content>
+            </Tab>
+         </tabs>
+      </TabPane>
+   </center>
+</BorderPane>

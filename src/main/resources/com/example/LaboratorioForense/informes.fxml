@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane prefHeight="640.0" prefWidth="1080.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.LaboratorioForense.InformesController">
+   <fx:define>
+      <ToggleGroup fx:id="tgInforme" />
+   </fx:define>
+   <padding>
+      <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+   </padding>
+   <left>
+      <VBox prefWidth="290.0" spacing="8.0" BorderPane.alignment="TOP_LEFT">
+         <children>
+            <Label text="1. Elige el informe">
+               <font>
+                  <Font name="System Bold" size="13.0" />
+               </font>
+            </Label>
+            <RadioButton fx:id="rbCuerpos" mnemonicParsing="false" selected="true" text="Cuerpos por estado" toggleGroup="$tgInforme" />
+            <RadioButton fx:id="rbPersonal" mnemonicParsing="false" text="Personal por puesto" toggleGroup="$tgInforme" />
+            <RadioButton fx:id="rbEquipo" mnemonicParsing="false" text="Inventario de equipo" toggleGroup="$tgInforme" />
+            <Separator />
+            <Label text="2. Filtros">
+               <font>
+                  <Font name="System Bold" size="13.0" />
+               </font>
+            </Label>
+            <GridPane hgap="8.0" vgap="6.0">
+               <columnConstraints>
+                  <ColumnConstraints hgrow="NEVER" minWidth="60.0" prefWidth="60.0" />
+                  <ColumnConstraints hgrow="ALWAYS" />
+               </columnConstraints>
+               <children>
+                  <Label text="Desde" />
+                  <DatePicker fx:id="dpDesde" maxWidth="1.7976931348623157E308" GridPane.columnIndex="1" />
+                  <Label text="Hasta" GridPane.rowIndex="1" />
+                  <DatePicker fx:id="dpHasta" maxWidth="1.7976931348623157E308" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                  <Label text="Estado" GridPane.rowIndex="2" />
+                  <ComboBox fx:id="cbEstado" maxWidth="1.7976931348623157E308" promptText="Todos" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+               </children>
+            </GridPane>
+            <Label text="Las fechas filtran por fecha de llegada (informe de cuerpos) o de alta (informe de personal)." textFill="#5c5c5c" wrapText="true">
+               <font>
+                  <Font size="11.0" />
+               </font>
+            </Label>
+            <HBox spacing="8.0">
+               <children>
+                  <Button fx:id="btnVer" mnemonicParsing="false" onAction="#verDatos" text="Ver datos" />
+                  <Region HBox.hgrow="ALWAYS" />
+                  <Button fx:id="btnExportar" defaultButton="true" mnemonicParsing="false" onAction="#exportarPdf" text="Exportar PDF…" />
+               </children>
+            </HBox>
+         </children>
+         <BorderPane.margin>
+            <Insets right="14.0" />
+         </BorderPane.margin>
+      </VBox>
+   </left>
+   <center>
+      <VBox spacing="8.0" BorderPane.alignment="CENTER">
+         <children>
+            <Label fx:id="lblTituloInforme" text="Vista previa: Cuerpos por estado">
+               <font>
+                  <Font name="System Bold" size="16.0" />
+               </font>
+            </Label>
+            <TableView fx:id="tablaInforme" VBox.vgrow="ALWAYS">
+               <columns>
+                  <TableColumn fx:id="colInforme1" prefWidth="260.0" text="Estado" />
+                  <TableColumn fx:id="colInforme2" prefWidth="110.0" text="Cuerpos" />
+                  <TableColumn fx:id="colInforme3" prefWidth="110.0" text="\% del total" />
+                  <TableColumn fx:id="colInforme4" prefWidth="120.0" text="Con autopsia" />
+               </columns>
+               <columnResizePolicy>
+                  <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+               </columnResizePolicy>
+            </TableView>
+            <Label fx:id="lblResumen" text="Total: —">
+               <font>
+                  <Font name="System Bold" size="13.0" />
+               </font>
+            </Label>
+            <Label text="«Exportar PDF…» abre un FileChooser y genera el PDF con estos mismos datos." textFill="#5c5c5c" wrapText="true">
+               <font>
+                  <Font size="11.0" />
+               </font>
+            </Label>
+         </children>
+      </VBox>
+   </center>
+</BorderPane>

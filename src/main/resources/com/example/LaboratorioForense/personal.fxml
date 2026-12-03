@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane prefHeight="640.0" prefWidth="1080.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.LaboratorioForense.PersonalController">
+   <padding>
+      <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+   </padding>
+   <top>
+      <HBox alignment="CENTER_LEFT" spacing="8.0" BorderPane.alignment="CENTER">
+         <children>
+            <TextField fx:id="txtBuscar" prefWidth="240.0" promptText="Buscar por nombre o apellido…" />
+            <Button fx:id="btnBuscar" mnemonicParsing="false" onAction="#buscar" text="Buscar" />
+            <ComboBox fx:id="cbFiltroPuesto" prefWidth="160.0" promptText="Puesto: Todos" />
+            <CheckBox fx:id="chkMostrarBajas" mnemonicParsing="false" text="Mostrar bajas" />
+            <Region HBox.hgrow="ALWAYS" />
+            <Button fx:id="btnNuevo" mnemonicParsing="false" onAction="#nuevo" text="Nuevo" />
+         </children>
+         <BorderPane.margin>
+            <Insets bottom="8.0" />
+         </BorderPane.margin>
+      </HBox>
+   </top>
+   <center>
+      <TableView fx:id="tablaPersonal" BorderPane.alignment="CENTER">
+         <columns>
+            <TableColumn fx:id="colId" prefWidth="40.0" text="ID" />
+            <TableColumn fx:id="colNombre" prefWidth="90.0" text="Nombre" />
+            <TableColumn fx:id="colApellido" prefWidth="120.0" text="Apellido" />
+            <TableColumn fx:id="colPuesto" prefWidth="140.0" text="Puesto" />
+            <TableColumn fx:id="colAlta" prefWidth="92.0" text="Alta" />
+            <TableColumn fx:id="colBaja" prefWidth="92.0" text="Baja" />
+         </columns>
+         <columnResizePolicy>
+            <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+         </columnResizePolicy>
+      </TableView>
+   </center>
+   <right>
+      <VBox prefWidth="370.0" spacing="8.0" BorderPane.alignment="TOP_CENTER">
+         <children>
+            <Label fx:id="lblTitulo" text="Nuevo empleado">
+               <font>
+                  <Font name="System Bold" size="16.0" />
+               </font>
+            </Label>
+            <GridPane hgap="8.0" vgap="6.0">
+               <columnConstraints>
+                  <ColumnConstraints hgrow="NEVER" minWidth="112.0" prefWidth="112.0" />
+                  <ColumnConstraints hgrow="ALWAYS" />
+               </columnConstraints>
+               <children>
+                  <Label text="Nombre *" />
+                  <TextField fx:id="txtNombre" GridPane.columnIndex="1" />
+                  <Label text="Apellido *" GridPane.rowIndex="1" />
+                  <TextField fx:id="txtApellido" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                  <Label text="Puesto *" GridPane.rowIndex="2" />
+                  <ComboBox fx:id="cbPuesto" maxWidth="1.7976931348623157E308" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                  <Label text="Género" GridPane.rowIndex="3" />
+                  <ComboBox fx:id="cbGenero" maxWidth="1.7976931348623157E308" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                  <Label text="Nacimiento *" GridPane.rowIndex="4" />
+                  <DatePicker fx:id="dpNacimiento" maxWidth="1.7976931348623157E308" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+                  <Label text="Fecha de alta *" GridPane.rowIndex="5" />
+                  <DatePicker fx:id="dpAlta" maxWidth="1.7976931348623157E308" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+                  <Label text="Fecha de baja" GridPane.rowIndex="6" />
+                  <DatePicker fx:id="dpBaja" maxWidth="1.7976931348623157E308" GridPane.columnIndex="1" GridPane.rowIndex="6" />
+                  <Label text="Cualificación *" GridPane.rowIndex="7" />
+                  <TextField fx:id="txtCualificacion" GridPane.columnIndex="1" GridPane.rowIndex="7" />
+                  <Label text="Detalles" GridPane.rowIndex="8" GridPane.valignment="TOP" />
+                  <TextArea fx:id="txtDetalles" prefHeight="52.0" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="8" />
+               </children>
+            </GridPane>
+            <HBox alignment="CENTER_RIGHT" spacing="8.0">
+               <children>
+                  <Button fx:id="btnLimpiar" mnemonicParsing="false" onAction="#limpiar" text="Limpiar" />
+                  <Button fx:id="btnEliminar" mnemonicParsing="false" onAction="#eliminar" text="Eliminar" />
+                  <Button fx:id="btnGuardar" defaultButton="true" mnemonicParsing="false" onAction="#guardar" text="Guardar" />
+               </children>
+            </HBox>
+         </children>
+         <BorderPane.margin>
+            <Insets left="10.0" />
+         </BorderPane.margin>
+      </VBox>
+   </right>
+   <bottom>
+      <Label fx:id="lblEstado" BorderPane.alignment="CENTER_LEFT">
+         <BorderPane.margin>
+            <Insets top="8.0" />
+         </BorderPane.margin>
+      </Label>
+   </bottom>
+</BorderPane>

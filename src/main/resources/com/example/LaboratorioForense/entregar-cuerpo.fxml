@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox prefWidth="460.0" spacing="10.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.LaboratorioForense.EntregarCuerpoController">
+   <padding>
+      <Insets bottom="20.0" left="22.0" right="22.0" top="20.0" />
+   </padding>
+   <children>
+      <Label fx:id="lblTitulo" text="Entregar cuerpo">
+         <font>
+            <Font name="System Bold" size="16.0" />
+         </font>
+      </Label>
+      <Label fx:id="lblResumen" text="Llegada · origen · estado actual" textFill="#5c5c5c" wrapText="true" />
+      <Separator />
+      <GridPane hgap="8.0" vgap="8.0">
+         <columnConstraints>
+            <ColumnConstraints hgrow="NEVER" minWidth="124.0" prefWidth="124.0" />
+            <ColumnConstraints hgrow="ALWAYS" />
+         </columnConstraints>
+         <children>
+            <Label text="Fecha de entrega *" />
+            <HBox spacing="6.0" GridPane.columnIndex="1">
+               <children>
+                  <DatePicker fx:id="dpEntrega" maxWidth="1.7976931348623157E308" HBox.hgrow="ALWAYS" />
+                  <TextField fx:id="txtHoraEntrega" prefWidth="64.0" promptText="hh:mm" />
+               </children>
+            </HBox>
+            <Label text="Estado final *" GridPane.rowIndex="1" />
+            <ComboBox fx:id="cbEstadoFinal" maxWidth="1.7976931348623157E308" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+            <Label text="Detalles" GridPane.rowIndex="2" GridPane.valignment="TOP" />
+            <TextArea fx:id="txtDetalles" prefHeight="60.0" promptText="A quién se entrega, número de acta…" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+         </children>
+      </GridPane>
+      <Label fx:id="lblRevision" text="Revisión de la autopsia" wrapText="true" />
+      <Label text="Al confirmar se guardan en el cuerpo la fecha de dimisión, el estado final y los detalles." textFill="#5c5c5c" wrapText="true">
+         <font>
+            <Font size="11.0" />
+         </font>
+      </Label>
+      <HBox alignment="CENTER_RIGHT" spacing="8.0">
+         <children>
+            <Button fx:id="btnCancelar" cancelButton="true" mnemonicParsing="false" onAction="#cancelar" text="Cancelar" />
+            <Button fx:id="btnConfirmar" defaultButton="true" mnemonicParsing="false" onAction="#confirmar" text="Confirmar entrega" />
+         </children>
+      </HBox>
+   </children>
+</VBox>

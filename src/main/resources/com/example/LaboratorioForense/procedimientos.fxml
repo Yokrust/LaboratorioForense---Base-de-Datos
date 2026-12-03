@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane prefHeight="640.0" prefWidth="1080.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.LaboratorioForense.ProcedimientosController">
+   <padding>
+      <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+   </padding>
+   <top>
+      <HBox alignment="CENTER_LEFT" spacing="8.0" BorderPane.alignment="CENTER">
+         <children>
+            <TextField fx:id="txtBuscar" prefWidth="240.0" promptText="Buscar por categoría o detalles…" />
+            <Button fx:id="btnBuscar" mnemonicParsing="false" onAction="#buscar" text="Buscar" />
+            <Region HBox.hgrow="ALWAYS" />
+            <Button fx:id="btnNuevo" mnemonicParsing="false" onAction="#nuevo" text="Nuevo" />
+         </children>
+         <BorderPane.margin>
+            <Insets bottom="8.0" />
+         </BorderPane.margin>
+      </HBox>
+   </top>
+   <center>
+      <TableView fx:id="tablaProcedimientos" BorderPane.alignment="CENTER">
+         <columns>
+            <TableColumn fx:id="colId" prefWidth="40.0" text="ID" />
+            <TableColumn fx:id="colCategoria" prefWidth="150.0" text="Categoría" />
+            <TableColumn fx:id="colDetalles" prefWidth="290.0" text="Detalles" />
+            <TableColumn fx:id="colEquipos" prefWidth="70.0" text="Equipos" />
+         </columns>
+         <columnResizePolicy>
+            <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+         </columnResizePolicy>
+      </TableView>
+   </center>
+   <right>
+      <VBox prefWidth="400.0" spacing="8.0" BorderPane.alignment="TOP_CENTER">
+         <children>
+            <Label fx:id="lblTitulo" text="Nuevo procedimiento">
+               <font>
+                  <Font name="System Bold" size="16.0" />
+               </font>
+            </Label>
+            <GridPane hgap="8.0" vgap="6.0">
+               <columnConstraints>
+                  <ColumnConstraints hgrow="NEVER" minWidth="112.0" prefWidth="112.0" />
+                  <ColumnConstraints hgrow="ALWAYS" />
+               </columnConstraints>
+               <children>
+                  <Label text="Categoría *" />
+                  <TextField fx:id="txtCategoria" GridPane.columnIndex="1" />
+                  <Label text="Detalles" GridPane.rowIndex="1" GridPane.valignment="TOP" />
+                  <TextArea fx:id="txtDetalles" prefHeight="44.0" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+               </children>
+            </GridPane>
+            <Separator />
+            <Label text="Equipo que usa (Procedimiento_Equipo)">
+               <font>
+                  <Font name="System Bold" size="13.0" />
+               </font>
+            </Label>
+            <TableView fx:id="tablaEquipo" prefHeight="140.0">
+               <columns>
+                  <TableColumn fx:id="colEquipo" prefWidth="290.0" text="Equipo" />
+                  <TableColumn fx:id="colCantidad" prefWidth="76.0" text="Cantidad" />
+               </columns>
+               <columnResizePolicy>
+                  <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+               </columnResizePolicy>
+            </TableView>
+            <HBox alignment="CENTER_LEFT" spacing="6.0">
+               <children>
+                  <ComboBox fx:id="cbEquipo" maxWidth="1.7976931348623157E308" promptText="Equipo…" HBox.hgrow="ALWAYS" />
+                  <TextField fx:id="txtCantidad" prefWidth="52.0" promptText="1" />
+                  <Button fx:id="btnAgregarEquipo" mnemonicParsing="false" onAction="#agregarEquipo" text="Agregar" />
+                  <Button fx:id="btnQuitarEquipo" mnemonicParsing="false" onAction="#quitarEquipo" text="Quitar" />
+               </children>
+            </HBox>
+            <Label text="Guardar crea o actualiza el procedimiento y su lista de equipo en una sola transacción. Si una cantidad supera la disponible, se hace rollback." textFill="#5c5c5c" wrapText="true">
+               <font>
+                  <Font size="11.0" />
+               </font>
+            </Label>
+            <HBox alignment="CENTER_RIGHT" spacing="8.0">
+               <children>
+                  <Button fx:id="btnLimpiar" mnemonicParsing="false" onAction="#limpiar" text="Limpiar" />
+                  <Button fx:id="btnEliminar" mnemonicParsing="false" onAction="#eliminar" text="Eliminar" />
+                  <Button fx:id="btnGuardar" defaultButton="true" mnemonicParsing="false" onAction="#guardar" text="Guardar" />
+               </children>
+            </HBox>
+         </children>
+         <BorderPane.margin>
+            <Insets left="10.0" />
+         </BorderPane.margin>
+      </VBox>
+   </right>
+   <bottom>
+      <Label fx:id="lblEstado" BorderPane.alignment="CENTER_LEFT">
+         <BorderPane.margin>
+            <Insets top="8.0" />
+         </BorderPane.margin>
+      </Label>
+   </bottom>
+</BorderPane>

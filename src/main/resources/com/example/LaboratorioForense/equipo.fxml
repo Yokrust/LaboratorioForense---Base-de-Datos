@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane prefHeight="640.0" prefWidth="1080.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.LaboratorioForense.EquipoController">
+   <padding>
+      <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+   </padding>
+   <top>
+      <HBox alignment="CENTER_LEFT" spacing="8.0" BorderPane.alignment="CENTER">
+         <children>
+            <TextField fx:id="txtBuscar" prefWidth="240.0" promptText="Buscar equipo…" />
+            <Button fx:id="btnBuscar" mnemonicParsing="false" onAction="#buscar" text="Buscar" />
+            <ComboBox fx:id="cbFiltroEstado" prefWidth="160.0" promptText="Estado: Todos" />
+            <Region HBox.hgrow="ALWAYS" />
+            <Button fx:id="btnNuevo" mnemonicParsing="false" onAction="#nuevo" text="Nuevo" />
+         </children>
+         <BorderPane.margin>
+            <Insets bottom="8.0" />
+         </BorderPane.margin>
+      </HBox>
+   </top>
+   <center>
+      <TableView fx:id="tablaEquipo" BorderPane.alignment="CENTER">
+         <columns>
+            <TableColumn fx:id="colId" prefWidth="40.0" text="ID" />
+            <TableColumn fx:id="colDetalles" prefWidth="330.0" text="Detalles" />
+            <TableColumn fx:id="colEstado" prefWidth="140.0" text="Estado" />
+            <TableColumn fx:id="colCantidad" prefWidth="84.0" text="Disponible" />
+         </columns>
+         <columnResizePolicy>
+            <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+         </columnResizePolicy>
+      </TableView>
+   </center>
+   <right>
+      <VBox prefWidth="370.0" spacing="8.0" BorderPane.alignment="TOP_CENTER">
+         <children>
+            <Label fx:id="lblTitulo" text="Nuevo equipo">
+               <font>
+                  <Font name="System Bold" size="16.0" />
+               </font>
+            </Label>
+            <GridPane hgap="8.0" vgap="6.0">
+               <columnConstraints>
+                  <ColumnConstraints hgrow="NEVER" minWidth="112.0" prefWidth="112.0" />
+                  <ColumnConstraints hgrow="ALWAYS" />
+               </columnConstraints>
+               <children>
+                  <Label text="Detalles *" GridPane.valignment="TOP" />
+                  <TextArea fx:id="txtDetalles" prefHeight="64.0" promptText="Nombre, modelo y uso del equipo…" wrapText="true" GridPane.columnIndex="1" />
+                  <Label text="Estado *" GridPane.rowIndex="1" />
+                  <ComboBox fx:id="cbEstado" maxWidth="1.7976931348623157E308" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                  <Label text="Cantidad *" GridPane.rowIndex="2" />
+                  <TextField fx:id="txtCantidad" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+               </children>
+            </GridPane>
+            <Label text="La cantidad es un número entero, 0 o mayor." textFill="#5c5c5c" wrapText="true">
+               <font>
+                  <Font size="11.0" />
+               </font>
+            </Label>
+            <HBox alignment="CENTER_RIGHT" spacing="8.0">
+               <children>
+                  <Button fx:id="btnLimpiar" mnemonicParsing="false" onAction="#limpiar" text="Limpiar" />
+                  <Button fx:id="btnEliminar" mnemonicParsing="false" onAction="#eliminar" text="Eliminar" />
+                  <Button fx:id="btnGuardar" defaultButton="true" mnemonicParsing="false" onAction="#guardar" text="Guardar" />
+               </children>
+            </HBox>
+         </children>
+         <BorderPane.margin>
+            <Insets left="10.0" />
+         </BorderPane.margin>
+      </VBox>
+   </right>
+   <bottom>
+      <Label fx:id="lblEstado" BorderPane.alignment="CENTER_LEFT">
+         <BorderPane.margin>
+            <Insets top="8.0" />
+         </BorderPane.margin>
+      </Label>
+   </bottom>
+</BorderPane>
