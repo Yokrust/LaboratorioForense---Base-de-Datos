@@ -32,6 +32,12 @@ import java.time.LocalDate;
 import java.time.LocalTime;
 import java.time.format.DateTimeParseException;
 import java.util.Optional;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.stage.Modality;
+import javafx.stage.Stage;
+import java.io.IOException;
 
 public class CuerposController {
     @FXML private TextField txtBuscar;
@@ -231,6 +237,39 @@ public class CuerposController {
 
     @FXML
     private void entregar() {
+        Cuerpo seleccionado = tablaCuerpos.getSelectionModel().getSelectedItem();
+        if (seleccionado == null) {
+            mostrarAlerta(Alert.AlertType.INFORMATION, "Entregar cuerpo", "Primero selecciona un cuerpo en la tabla.");
+            return;
+        }
+        int id = seleccionado.getIdCuerpo();
+        if (seleccionado.getFechaDimision() != null) {
+            mostrarAlerta(Alert.AlertType.INFORMATION, "Entregar cuerpo",
+                    "El cuerpo #" + id + " ya se entregó el " + seleccionado.getFechaDimision().format(FECHA_HORA) + ".");
+            return;
+        }
+        try {
+            FXMLLoader loader = new FXMLLoader(CuerposController.class.getResource("entregar-cuerpo.fxml"));
+            Parent raiz = loader.load();
+            EntregarCuerpoController dialogo = loader.getController();
+            dialogo.iniciar(seleccionado, cuerpoDAO, cbEstado.getItems());
+
+            Stage ventana = new Stage();
+            ventana.setTitle("Entregar cuerpo");
+            ventana.initOwner(tablaCuerpos.getScene().getWindow());
+            ventana.initModality(Modality.WINDOW_MODAL);
+            ventana.setResizable(false);
+            ventana.setScene(new Scene(raiz));
+            ventana.showAndWait();
+
+            if (dialogo.isEntregado()) {
+                cargarTabla();
+                seleccionarPorId(id);
+                lblEstado.setText("Cuerpo #" + id + " entregado.");
+            }
+        } catch (IOException e) {
+            mostrarAlerta(Alert.AlertType.ERROR, "Entregar cuerpo", "No se pudo abrir la ventana: " + e.getMessage());
+        }
     }
 
     //Metodos auxiliares
