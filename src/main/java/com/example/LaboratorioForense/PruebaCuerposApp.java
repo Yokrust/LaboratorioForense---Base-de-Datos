@@ -1,5 +1,6 @@
 package com.example.LaboratorioForense;
 
+import Controlador.CuerposController;
 import DAO.Conexion;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;

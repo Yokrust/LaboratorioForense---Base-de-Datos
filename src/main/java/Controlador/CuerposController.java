@@ -1,4 +1,4 @@
-package com.example.LaboratorioForense;
+package Controlador;
 
 import DAO.Conexion;
 import DAO.CuerpoDAO;

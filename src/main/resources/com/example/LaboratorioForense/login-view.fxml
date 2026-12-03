@@ -12,7 +12,7 @@
 <?import javafx.scene.text.Font?>
 
 <!-- Se conservan los fx:id (urlTxt, usuarioTxt, passwordTxt) y #ingresar para que LoginController siga funcionando -->
-<VBox prefWidth="440.0" spacing="10.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.LaboratorioForense.LoginController">
+<VBox prefWidth="440.0" spacing="10.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Controlador.LoginController">
    <padding>
       <Insets bottom="20.0" left="22.0" right="22.0" top="20.0" />
    </padding>

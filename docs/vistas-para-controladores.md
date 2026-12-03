@@ -8,7 +8,7 @@ Cada vista se probó cargándola con JavaFX: todos los `fx:id` y botones quedan 
 
 | Vista | Controlador | Estado |
 |---|---|---|
-| `Login-view.fxml` | `LoginController` | **Existe** (`LoginController`); hay que adaptarlo |
+| `login-view.fxml` | `LoginController` | **Existe** (`loginController`); hay que adaptarlo |
 | `principal.fxml` | `PrincipalController` | Por hacer |
 | `cuerpos.fxml` | `CuerposController` | **Hecho** |
 | `entregar-cuerpo.fxml` | `EntregarCuerpoController` | **Hecho** |
@@ -19,7 +19,7 @@ Cada vista se probó cargándola con JavaFX: todos los `fx:id` y botones quedan 
 | `catalogos.fxml` | `CatalogosController` | Por hacer |
 | `informes.fxml` | `InformesController` | Por hacer |
 
-## `Login-view.fxml` → `LoginController`
+## `login-view.fxml` → `LoginController`
 
 | fx:id | Control |
 |---|---|
@@ -67,7 +67,7 @@ Métodos `@FXML` (On Action): `cerrarSesion()`
 
 - Cada pestaña es un `fx:include`. JavaFX inyecta su controlador en un campo llamado **fx:id + `Controller`**, por ejemplo `@FXML private CuerposController cuerposController;`.
 - Después de cargar, pasar la conexión a cada pestaña: `cuerposController.setConexion(conexion);` y lo mismo con las demás (cada controlador necesita su propio `setConexion`).
-- `#cerrarSesion`: volver a abrir `Login-view.fxml`.
+- `#cerrarSesion`: volver a abrir `login-view.fxml`.
 
 ## `procedimientos-realizados.fxml` → `ProcedimientosRealizadosController`
 

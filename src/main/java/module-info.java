@@ -12,4 +12,6 @@ module com.example.LaboratorioForense {
     exports com.example.LaboratorioForense;
     exports Modelo;
     opens Modelo to javafx.fxml;
+    exports Controlador;
+    opens Controlador to javafx.fxml;
 }
