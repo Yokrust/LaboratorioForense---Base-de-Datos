@@ -16,7 +16,7 @@ public class EquipoDAO {
 
     // R - Read(SELECT)
     public List<Equipo> listar() throws SQLException {
-        String sql = "SELECT id_equipo, detalles, estado, cantidad_disponible" +
+        String sql = "SELECT id_equipo, detalles, estado, cantidad_disponible " +
                 "FROM equipo ORDER BY id_equipo";
         List<Equipo> lista = new ArrayList<>();
 
@@ -77,6 +77,7 @@ public class EquipoDAO {
             ps.setString(1, equipo.getDetalles().trim());
             ps.setString(2, equipo.getEstado());
             ps.setInt(3, equipo.getCantidadDisponible());
+            ps.setInt(4, equipo.getIdEquipo());
             return ps.executeUpdate();
         }
     }
@@ -98,7 +99,7 @@ public class EquipoDAO {
                 rs.getInt("id_equipo"),
                 rs.getString("detalles"),
                 rs.getString("estado"),
-                rs.getInt("id_equipo"));
+                rs.getInt("cantidad_disponible"));
     }
 
     private void validar(Equipo equipo) {

@@ -18,15 +18,18 @@ public class PrincipalController {
     private CuerposController cuerposController;
     @FXML
     private CatalogosController catalogosController;
+    @FXML
+    private EquipoController equipoController;
 
     public void setConexion(Conexion conexion) {
         lblUsuario.setText("Usuario: " + conexion.getUser());
 
-        if (cuerposController != null) {
+        if (cuerposController != null)
             cuerposController.setConexion(conexion);
-        }
         if(catalogosController != null)
             catalogosController.setConexion(conexion);
+        if(equipoController != null)
+            equipoController.setConexion(conexion);
     }
 
     @FXML
