@@ -1,0 +1,11 @@
+package Controlador;
+
+import javafx.fxml.FXML;
+
+public class EquipoController {
+    @FXML private void buscar() {}
+    @FXML private void nuevo() {}
+    @FXML private void limpiar() {}
+    @FXML private void eliminar() {}
+    @FXML private void guardar() {}
+}
