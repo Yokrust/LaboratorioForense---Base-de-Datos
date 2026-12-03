@@ -20,6 +20,8 @@ public class PrincipalController {
     private CatalogosController catalogosController;
     @FXML
     private EquipoController equipoController;
+    @FXML
+    private PersonalController personalController;
 
     public void setConexion(Conexion conexion) {
         lblUsuario.setText("Usuario: " + conexion.getUser());
@@ -30,6 +32,8 @@ public class PrincipalController {
             catalogosController.setConexion(conexion);
         if(equipoController != null)
             equipoController.setConexion(conexion);
+        if(personalController != null)
+            personalController.setConexion(conexion);
     }
 
     @FXML

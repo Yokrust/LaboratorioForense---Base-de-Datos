@@ -13,7 +13,7 @@ public class PersonalDao {
     private static final String SELECT_BASE = "SELECT p.id_personal, p.id_trabajo, " +
             "p.nombre, p.apellido, p.genero, pt.nombre_trabajo," +
             "p.fecha_nacimiento, p.fecha_alta, p.fecha_baja," +
-            "p.cualificacion, p.detalles_adicionales" +
+            "p.cualificacion, p.detalles_adicionales " +
             "FROM personal p JOIN puesto_trabajo pt ON p.id_trabajo = pt.id_trabajo ";
 
     private final Conexion conexion;
@@ -128,7 +128,7 @@ public class PersonalDao {
                 aLocalDateTime(rs.getTimestamp("fecha_nacimiento")),
                 aLocalDateTime(rs.getTimestamp("fecha_alta")),
                 aLocalDateTime(rs.getTimestamp("fecha_baja")),
-                rs.getString("caulificacion"),
+                rs.getString("cualificacion"),
                 rs.getString("detalles_adicionales"));
         p.setNombreTrabajo(rs.getString("nombre_trabajo"));
         return p;
@@ -154,7 +154,7 @@ public class PersonalDao {
         if (p.getFechaAlta() == null) {
             throw new IllegalArgumentException("La fecha de alta es obligatoria");
         }
-        if (p.getFechaBaja().isBefore(p.getFechaAlta())) {
+        if (p.getFechaBaja() != null && p.getFechaBaja().isBefore(p.getFechaAlta())) {
             throw new IllegalArgumentException("La fecha de baja no puede ser anterior a la de alta");
         }
         if (cualificacion == null || cualificacion.trim().isEmpty()) {
