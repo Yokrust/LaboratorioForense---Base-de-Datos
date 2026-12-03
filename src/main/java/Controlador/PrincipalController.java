@@ -27,6 +27,8 @@ public class PrincipalController {
     private ProcedimientosController procedimientosController;
     @FXML
     private ProcedimientosRealizadosController procedimientosRealizadosController;
+    @FXML
+    private InformesController informesController;
 
     public void setConexion(Conexion conexion) {
         lblUsuario.setText("Usuario: " + conexion.getUser());
@@ -43,6 +45,8 @@ public class PrincipalController {
             procedimientosController.setConexion(conexion);
         if(procedimientosRealizadosController != null)
             procedimientosRealizadosController.setConexion(conexion);
+        if(informesController != null)
+            informesController.setConexion(conexion);
     }
 
     @FXML
