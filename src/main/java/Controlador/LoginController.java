@@ -33,6 +33,8 @@ public class LoginController {
         btnSalir.setOnAction(event -> Platform.exit());
 
         urlTxt.setText("jdbc:postgresql://localhost:5432/laboratorio_forense");
+        usuarioTxt.setText("developer");
+        passwordTxt.setText("psql123");
         ocultarError();
     }
 
@@ -73,6 +75,9 @@ public class LoginController {
             FXMLLoader fxmlLoader = new FXMLLoader(
                     getClass().getResource("/com/example/LaboratorioForense/principal.fxml"));
             Scene scene = new Scene(fxmlLoader.load());
+
+            PrincipalController controller = fxmlLoader.getController();
+            controller.setConexion(conexion);
 
             Stage stage = (Stage) usuarioTxt.getScene().getWindow();
             stage.setTitle("Laboratorio Forense");

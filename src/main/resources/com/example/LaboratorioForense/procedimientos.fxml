@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.Insets?>
+<?import javafx.geometry.*?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
-<?import javafx.scene.text.Font?>
+<?import javafx.scene.text.*?>
 
-<BorderPane prefHeight="640.0" prefWidth="1080.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Controlador.ProcedimientosController">
+<BorderPane prefHeight="640.0" prefWidth="1080.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Controlador.ProcedimientosController">
    <padding>
       <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
    </padding>
@@ -54,6 +54,10 @@
                   <Label text="Detalles" GridPane.rowIndex="1" GridPane.valignment="TOP" />
                   <TextArea fx:id="txtDetalles" prefHeight="44.0" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="1" />
                </children>
+               <rowConstraints>
+                  <RowConstraints />
+                  <RowConstraints />
+               </rowConstraints>
             </GridPane>
             <Separator />
             <Label text="Equipo que usa (Procedimiento_Equipo)">
@@ -74,8 +78,8 @@
                <children>
                   <ComboBox fx:id="cbEquipo" maxWidth="1.7976931348623157E308" promptText="Equipo…" HBox.hgrow="ALWAYS" />
                   <TextField fx:id="txtCantidad" prefWidth="52.0" promptText="1" />
-                  <Button fx:id="btnAgregarEquipo" mnemonicParsing="false" onAction="#agregarEquipo" text="Agregar" />
-                  <Button fx:id="btnQuitarEquipo" mnemonicParsing="false" onAction="#quitarEquipo" text="Quitar" />
+                  <Button fx:id="btnAgregarEquipo" mnemonicParsing="false" onAction="#agregarEquipo" prefHeight="25.0" prefWidth="60.0" text="Agregar" />
+                  <Button fx:id="btnQuitarEquipo" mnemonicParsing="false" onAction="#quitarEquipo" prefHeight="25.0" prefWidth="50.0" text="Quitar" />
                </children>
             </HBox>
             <Label text="Guardar crea o actualiza el procedimiento y su lista de equipo en una sola transacción. Si una cantidad supera la disponible, se hace rollback." textFill="#5c5c5c" wrapText="true">
