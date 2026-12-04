@@ -15,7 +15,7 @@ public class CRUDLaboratorioApp extends Application {
     public void start(Stage stage) throws IOException {
         FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("login-view.fxml"));
         Scene scene = new Scene(fxmlLoader.load(), 320, 240);
-        stage.setTitle("Login");
+        stage.setTitle("Login Laboratorio");
         //stage.getIcons().add(new Image(Objects.requireNonNull(getClass().getResourceAsStream("icono.png"))));
         stage.setScene(scene);
         stage.show();

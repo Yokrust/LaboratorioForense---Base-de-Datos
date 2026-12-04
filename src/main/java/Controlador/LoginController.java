@@ -15,8 +15,6 @@ import java.util.Objects;
 public class LoginController {
 
     @FXML
-    private TextField urlTxt;
-    @FXML
     private TextField usuarioTxt;
     @FXML
     private PasswordField passwordTxt;
@@ -27,14 +25,10 @@ public class LoginController {
 
     @FXML
     public void initialize() {
-        urlTxt.setOnAction(e -> usuarioTxt.requestFocus());
         usuarioTxt.setOnAction(event -> passwordTxt.requestFocus());
         passwordTxt.setOnAction(event -> ingresar());
         btnSalir.setOnAction(event -> Platform.exit());
 
-        urlTxt.setText("jdbc:postgresql://localhost:5432/laboratorio_forense");
-        usuarioTxt.setText("developer");
-        passwordTxt.setText("psql123");
         ocultarError();
     }
 
@@ -42,15 +36,9 @@ public class LoginController {
     private void ingresar() {
         ocultarError();
 
-        String url = urlTxt.getText().trim();
         String usuario = usuarioTxt.getText().trim();
         String password = passwordTxt.getText();
 
-        if (url.isEmpty()) {
-            mostrarError("Ingrese la URL de conexión.");
-            urlTxt.requestFocus();
-            return;
-        }
         if (usuario.isEmpty()) {
             mostrarError("Ingrese un usuario.");
             usuarioTxt.requestFocus();
@@ -62,10 +50,11 @@ public class LoginController {
             return;
         }
 
-        Conexion conexion = new Conexion(url, usuario, password);
+        String URL = "jdbc:postgresql://localhost:5432/laboratorio_forense";
+        Conexion conexion = new Conexion(URL, usuario, password);
 
         if (!conexion.probarConexion()) {
-            mostrarError("No se pudo conectar: verifica la URL, el usuario, la contraseña o que PostgreSQL esté activo.");
+            mostrarError("No se pudo conectar: verifica el usuario, la contraseña o que PostgreSQL esté activo.");
             passwordTxt.clear();
             passwordTxt.requestFocus();
             return;

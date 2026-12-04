@@ -1,18 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.Insets?>
-<?import javafx.scene.control.Button?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.control.PasswordField?>
-<?import javafx.scene.control.TextField?>
-<?import javafx.scene.layout.ColumnConstraints?>
-<?import javafx.scene.layout.GridPane?>
-<?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.VBox?>
-<?import javafx.scene.text.Font?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
 
 <!-- Se conservan los fx:id (urlTxt, usuarioTxt, passwordTxt) y #ingresar para que LoginController siga funcionando -->
-<VBox prefWidth="440.0" spacing="10.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Controlador.LoginController">
+
+<VBox prefWidth="440.0" spacing="10.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Controlador.LoginController">
    <padding>
       <Insets bottom="20.0" left="22.0" right="22.0" top="20.0" />
    </padding>
@@ -29,13 +24,15 @@
             <ColumnConstraints hgrow="ALWAYS" />
          </columnConstraints>
          <children>
-            <Label text="URL" />
-            <TextField fx:id="urlTxt" GridPane.columnIndex="1" />
-            <Label text="Usuario" GridPane.rowIndex="1" />
-            <TextField fx:id="usuarioTxt" GridPane.columnIndex="1" GridPane.rowIndex="1" />
-            <Label text="Contraseña" GridPane.rowIndex="2" />
-            <PasswordField fx:id="passwordTxt" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+            <Label text="Usuario" />
+            <TextField fx:id="usuarioTxt" GridPane.columnIndex="1" />
+            <Label text="Contraseña" GridPane.rowIndex="1" />
+            <PasswordField fx:id="passwordTxt" GridPane.columnIndex="1" GridPane.rowIndex="1" />
          </children>
+         <rowConstraints>
+            <RowConstraints />
+            <RowConstraints />
+         </rowConstraints>
       </GridPane>
       <Label fx:id="lblError" managed="false" text="No se pudo conectar: usuario o contraseña incorrectos." textFill="#c62828" visible="false" wrapText="true" />
       <HBox alignment="CENTER_RIGHT" spacing="8.0">
